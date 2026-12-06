@@ -1,0 +1,89 @@
+# Replace IMAGE and create the referenced Secret out of band before applying.
+# Single replica: SQLite is local, not a distributed consensus store.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cloudevolution-evidence
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudevolution
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: cloudevolution
+  template:
+    metadata:
+      labels:
+        app: cloudevolution
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: api
+        image: IMAGE
+        ports:
+        - containerPort: 8080
+        env:
+        - name: CLOUDEVOLUTION_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: cloudevolution-auth
+              key: token
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: [ALL]
+        resources:
+          requests:
+            cpu: 250m
+            memory: 128Mi
+          limits:
+            cpu: "2"
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+        volumeMounts:
+        - name: evidence
+          mountPath: /data
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: evidence
+        persistentVolumeClaim:
+          claimName: cloudevolution-evidence
+      - name: tmp
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudevolution
+spec:
+  selector:
+    app: cloudevolution
+  ports:
+  - port: 8080
+    targetPort: 8080
+  type: ClusterIP

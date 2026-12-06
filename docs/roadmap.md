@@ -1,0 +1,12 @@
+# Roadmap and verification gates
+- [x] Typed evolutionary configuration search and reproducible simulator.
+- [x] Policy gates, evidence lineage and API admission control.
+- [x] Optional cloud adapters and deployment example.
+- [ ] Run local/CI tests and publish actual results.
+- [ ] Authenticate with a staging Google Cloud project and integration-test Gemini, Monitoring and BigQuery.
+- [ ] Native AlphaEvolve campaign API integration with explicit budget and isolated evaluation.
+- [ ] Build trace calibration pipeline and compare with production-approved baselines.
+- [ ] Introduce Pub/Sub, Cloud Batch and Spanner with leases, quotas and cancellation.
+- [ ] Add retrieval-backed evidence graph, ADK orchestration and read-only MCP/A2A interfaces.
+- [ ] Harden API with OIDC, global quotas, signed evidence, backups, disaster recovery and supply-chain checks.
+- [ ] Validate controlled staging canaries and SLO rollback procedures before production consideration.

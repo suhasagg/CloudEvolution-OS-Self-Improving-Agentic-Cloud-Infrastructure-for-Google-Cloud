@@ -1,0 +1,2 @@
+# Security
+Do not publish credentials, telemetry with personal information, or exploitable production details in public issues. Report privately to the repository owner. The service is a recommendation-only reference implementation. Run it in an isolated environment, use least-privilege credentials, avoid exposing the API publicly, and review any proposed infrastructure changes independently. No automated deployment, arbitrary code execution, or permission escalation is supported.
