@@ -13,6 +13,10 @@ CloudEvolution OS targets expensive, high-dimensional infrastructure decisions: 
 
 ![Evolution cycle](docs/evolution.svg)
 
+![Animated evolution feedback loop](docs/evolution.gif)
+
+*Animated illustration of candidate selection and feedback; not benchmark data.*
+
 ## What works in this release
 
 | Capability | Status |
