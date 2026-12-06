@@ -31,9 +31,9 @@ CloudEvolution OS targets expensive, high-dimensional infrastructure decisions: 
 | CLI and authenticated FastAPI service | Implemented |
 | Gemini proposal adapter | Implemented; live unverified |
 | Monitoring read adapter and BigQuery export | Implemented; live unverified |
-| AlphaEvolve typed candidate import | Implemented; native campaign integration not included |
+| AlphaEvolve typed import and native REST campaign lifecycle | Implemented; full evaluator workflow pending |
 | Docker and GKE example | Included; not deployed |
-| Distributed execution, GraphRAG, agent federation, native ADK/MCP/A2A | Roadmap |
+| Distributed Pub/Sub and Cloud Batch adapters, evidence graph, ADK/MCP and limited A2A | Implemented; cloud unverified |
 | Autonomous source rewriting and production deployment | Deliberately not included |
 
 ## Quick start
@@ -118,7 +118,7 @@ sequenceDiagram
 
 ## Google Cloud integrations
 
-See [integration guide and status matrix](docs/integrations.md) for exact commands and boundaries. AlphaEvolve is a separate Google Cloud service; this implementation accepts its externally exported typed configurations rather than claiming a native campaign API integration. Gemini uses the Google Gen AI SDK and explicitly supplied model/project. ADC is used rather than embedding secrets.
+See [integration guide and status matrix](docs/integrations.md) for exact commands and boundaries. AlphaEvolve is a separate Google Cloud service; the optional REST adapter supports bounded campaign lifecycle operations and typed import, but full managed evaluation remains pending. Gemini uses the Google Gen AI SDK and explicitly supplied model/project. ADC is used rather than embedding secrets.
 
 ## API service
 
@@ -180,3 +180,24 @@ Dockerfile        non-root container
 ## Validation and next steps
 
 Run unit tests, then calibrate the simulator using authorized real workload traces. Compare with fixed configurations and HPA across workload regimes. Use independently held-out traces, stage changes, assess security and rollback readiness, and report measured confidence intervals. No real-cloud benchmark, live API validation, or production certification is claimed by this initial release.
+
+
+## Advanced release v0.2
+
+![Distributed architecture](docs/distributed.svg)
+
+| Component | Implementation |
+|---|---|
+| Meta-evolution | Fixed strategy portfolio selected on discovery seeds and tested on a fresh seed |
+| Trace replay | CSV ingestion, paired comparisons and bootstrap intervals |
+| Evidence GraphRAG | Persistent lineage graph, bounded lexical retrieval, provenance context |
+| Google ADK | Native read-only evidence agent |
+| MCP / A2A | Native stdio MCP and limited authenticated A2A message/send |
+| AlphaEvolve | Native REST create/start/get/list/acquire adapter; partial lifecycle |
+| Pub/Sub / Batch | Bounded message execution and digest-pinned batch worker |
+| Spanner / AlloyDB | Idempotent evidence persistence adapters |
+| Dataflow | Streaming report-to-BigQuery pipeline |
+| JAX | Synchronized local accelerator microbenchmark |
+| Governance | HMAC report integrity and review-only staging patch |
+
+See [advanced architecture and deployment guide](docs/advanced.md) and [remaining verification gates](docs/roadmap.md). These integrations are opt-in and have not been exercised on live cloud resources. No production deployment or unrestricted source modification is supported.

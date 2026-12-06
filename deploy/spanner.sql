@@ -1,0 +1,4 @@
+CREATE TABLE Evidence (
+  id STRING(64) NOT NULL,
+  payload STRING(MAX) NOT NULL
+) PRIMARY KEY(id);

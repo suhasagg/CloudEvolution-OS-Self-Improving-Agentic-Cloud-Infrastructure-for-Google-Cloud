@@ -1,12 +1,17 @@
-# Roadmap and verification gates
-- [x] Typed evolutionary configuration search and reproducible simulator.
-- [x] Policy gates, evidence lineage and API admission control.
-- [x] Optional cloud adapters and deployment example.
-- [ ] Run local/CI tests and publish actual results.
-- [ ] Authenticate with a staging Google Cloud project and integration-test Gemini, Monitoring and BigQuery.
-- [ ] Native AlphaEvolve campaign API integration with explicit budget and isolated evaluation.
-- [ ] Build trace calibration pipeline and compare with production-approved baselines.
-- [ ] Introduce Pub/Sub, Cloud Batch and Spanner with leases, quotas and cancellation.
-- [ ] Add retrieval-backed evidence graph, ADK orchestration and read-only MCP/A2A interfaces.
-- [ ] Harden API with OIDC, global quotas, signed evidence, backups, disaster recovery and supply-chain checks.
-- [ ] Validate controlled staging canaries and SLO rollback procedures before production consideration.
+# Implementation and verification gates
+- [x] Typed evolutionary configuration search, bounded meta-strategy selection and reproducible simulator.
+- [x] Trace replay and bootstrap confidence intervals.
+- [x] Evidence graph and lexical GraphRAG context, controlled simulator contrasts.
+- [x] ADK read-only agent, MCP stdio server and limited A2A message endpoint.
+- [x] AlphaEvolve REST lifecycle adapter (partial workflow).
+- [x] Pub/Sub job adapter and worker; Cloud Batch submission and result publishing.
+- [x] Spanner and AlloyDB evidence adapters and schema.
+- [x] Dataflow result ingestion pipeline.
+- [x] JAX local accelerator microbenchmark.
+- [x] HMAC evidence integrity and review-only staging patch generation.
+- [ ] Green CI and live Google Cloud integration tests.
+- [ ] Full AlphaEvolve seeding/evaluation submission workflow.
+- [ ] Wire Spanner into distributed worker state, implement leases/cancellation and global quotas.
+- [ ] Vector retrieval, production-calibrated causal inference, live Agent Runtime deployment.
+- [ ] Cloud Run durable storage, Cloud Deploy/SCC/Cloud Assist native integration, OIDC and disaster recovery.
+- [ ] Actual TPU/GPU inference benchmark, production trace calibration, staging canary and rollback drills.

@@ -16,7 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install .
+      - run: python -m pip install --no-build-isolation .
       - run: python -m unittest discover -s tests -v
       - run: python -m cloudevolution.cli --db /tmp/ci.db run --generations 2 --count 300
       - run: python -m compileall -q cloudevolution
+      - run: python -c 'import cloudevolution.meta, cloudevolution.graph, cloudevolution.cloud_services'
