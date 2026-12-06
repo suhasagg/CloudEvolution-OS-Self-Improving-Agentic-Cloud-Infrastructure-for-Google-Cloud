@@ -68,25 +68,9 @@ The output includes an experiment ID, baseline and candidate metrics, holdout de
 
 ## System architecture
 
-```mermaid
-flowchart TD
-    A[CLI or authenticated API] --> B[Budget and policy validation]
-    B --> C[Candidate search]
-    G[Optional Gemini] --> C
-    X[External typed candidate JSON] --> C
-    C --> D[Concurrent training evaluation]
-    D --> E[Separate validation]
-    E --> F{Search improvement?}
-    F -->|Accept or adapt step| C
-    F -->|Generation budget reached| H[Final untouched holdout]
-    H --> I{Policy and score gate}
-    I -->|Pass| J[Recommendation]
-    I -->|Fail| K[Retain baseline]
-    J --> L[Evidence store]
-    K --> L
-    L --> M[Operator review]
-    L -.-> N[Explicit BigQuery export]
-```
+![System architecture flow](docs/graphics/platform.svg)
+
+[Editable Mermaid architecture source](docs/diagram-sources.md#system-architecture)
 
 ### Layers
 * **Control plane:** CLI, bounded API requests, policy validation and experiment admission.
@@ -111,24 +95,9 @@ Start from the incumbent. Enumerate neighboring configurations and one random ex
 
 Default constraints: p99 at most 1500 ms, success at least 99%, cost at most 150 abstract units and minimum 0.5% score improvement when the baseline is feasible. These are experiment defaults, not production SLOs.
 
-```mermaid
-sequenceDiagram
-    participant O as Operator
-    participant E as Evolution engine
-    participant V as Evaluator
-    participant S as Evidence store
-    O->>E: Start bounded experiment
-    loop Generation budget
-        E->>V: Score typed candidates on training
-        V-->>E: Metrics
-        E->>V: Compare candidate on validation
-        V-->>E: Accept or reject evidence
-    end
-    E->>V: Baseline and candidate on final holdout
-    V-->>E: Independent gate result
-    E->>S: Persist content-addressed report
-    E-->>O: Recommendation or baseline
-```
+![Evolution experiment sequence](docs/graphics/holdout.svg)
+
+[Editable Mermaid sequence source](docs/diagram-sources.md#evolution-sequence)
 
 ## Google Cloud integrations
 
@@ -429,23 +398,39 @@ Report source revision, hardware, environment, sample size, workload distributio
 
 ### 12. Animated architecture gallery
 
-These original repository-local SVGs use declarative SVG motion; no JavaScript, external assets or remote rendering service. Each also has a static counterpart. GitHub viewer behavior can vary, so all essential labels and arrows remain visible even if animations do not play. The original animated GIF above is preserved.
+The README embeds standard animated GIF files, avoiding reliance on SVG animation playback or Mermaid rendering. Each GIF highlights the stages of a workflow; detailed static vector diagrams and original animated SVG sources remain available. All images are repository-local and illustrate design, not benchmark results. The original evolution GIF above is preserved.
 
-![Animated CloudEvolution OS · Platform architecture](docs/animations/platform.svg)
+![Animated CloudEvolution OS · Platform architecture](docs/animations/platform.gif)
 
-![Animated Adaptive evolutionary configuration search](docs/animations/search.svg)
+[Original animated SVG](docs/animations/platform.svg)
 
-![Animated Evaluation data separation](docs/animations/holdout.svg)
+![Animated Adaptive evolutionary configuration search](docs/animations/search.gif)
 
-![Animated AlphaEvolve interoperability](docs/animations/alphaevolve.svg)
+[Original animated SVG](docs/animations/search.svg)
 
-![Animated Distributed experiment execution](docs/animations/jobs.svg)
+![Animated Evaluation data separation](docs/animations/holdout.gif)
 
-![Animated Durable job ownership and fencing](docs/animations/fencing.svg)
+[Original animated SVG](docs/animations/holdout.svg)
 
-![Animated Evidence and GraphRAG lineage](docs/animations/evidence.svg)
+![Animated AlphaEvolve interoperability](docs/animations/alphaevolve.gif)
 
-![Animated Governed staging recommendation](docs/animations/release.svg)
+[Original animated SVG](docs/animations/alphaevolve.svg)
+
+![Animated Distributed experiment execution](docs/animations/jobs.gif)
+
+[Original animated SVG](docs/animations/jobs.svg)
+
+![Animated Durable job ownership and fencing](docs/animations/fencing.gif)
+
+[Original animated SVG](docs/animations/fencing.svg)
+
+![Animated Evidence and GraphRAG lineage](docs/animations/evidence.gif)
+
+[Original animated SVG](docs/animations/evidence.svg)
+
+![Animated Governed staging recommendation](docs/animations/release.gif)
+
+[Original animated SVG](docs/animations/release.svg)
 
 ### 13. Static diagram index
 

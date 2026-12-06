@@ -8,7 +8,9 @@ Independent recommendation engine with a separately controlled release boundary
 
 ![CloudEvolution OS · Platform architecture](graphics/platform.svg)
 
-[Animated version](animations/platform.svg)
+![Animated platform workflow](animations/platform.gif)
+
+[Original animated SVG](animations/platform.svg)
 
 ## Six architectural planes
 
@@ -23,7 +25,9 @@ Finite typed space: replicas 1–16 · batch 1–16 · cache 0–80%
 
 ![Adaptive evolutionary configuration search](graphics/search.svg)
 
-[Animated version](animations/search.svg)
+![Animated search workflow](animations/search.gif)
+
+[Original animated SVG](animations/search.svg)
 
 ## Evaluation data separation
 
@@ -31,7 +35,9 @@ Public synthetic seeds are reproducible; real evaluations need private independe
 
 ![Evaluation data separation](graphics/holdout.svg)
 
-[Animated version](animations/holdout.svg)
+![Animated holdout workflow](animations/holdout.gif)
+
+[Original animated SVG](animations/holdout.svg)
 
 ## Workload simulation model
 
@@ -53,7 +59,9 @@ Native REST lifecycle and literal-only candidate evaluation; campaign seeding re
 
 ![AlphaEvolve interoperability](graphics/alphaevolve.svg)
 
-[Animated version](animations/alphaevolve.svg)
+![Animated alphaevolve workflow](animations/alphaevolve.gif)
+
+[Original animated SVG](animations/alphaevolve.svg)
 
 ## Distributed experiment execution
 
@@ -61,7 +69,9 @@ Optional Pub/Sub and Batch paths; deployment and global quotas require validatio
 
 ![Distributed experiment execution](graphics/jobs.svg)
 
-[Animated version](animations/jobs.svg)
+![Animated jobs workflow](animations/jobs.gif)
+
+[Original animated SVG](animations/jobs.svg)
 
 ## Durable job ownership and fencing
 
@@ -69,7 +79,9 @@ Cancellation prevents completion; it does not interrupt already-running compute
 
 ![Durable job ownership and fencing](graphics/fencing.svg)
 
-[Animated version](animations/fencing.svg)
+![Animated fencing workflow](animations/fencing.gif)
+
+[Original animated SVG](animations/fencing.svg)
 
 ## Evidence and GraphRAG lineage
 
@@ -77,7 +89,9 @@ Bounded lexical graph retrieval with provenance; vector ANN is not implemented
 
 ![Evidence and GraphRAG lineage](graphics/evidence.svg)
 
-[Animated version](animations/evidence.svg)
+![Animated evidence workflow](animations/evidence.gif)
+
+[Original animated SVG](animations/evidence.svg)
 
 ## Agent interoperability boundaries
 
@@ -120,7 +134,9 @@ HMAC integrity and review-only patch; no automatic release or Cloud Deploy execu
 
 ![Governed staging recommendation](graphics/release.svg)
 
-[Animated version](animations/release.svg)
+![Animated release workflow](animations/release.gif)
+
+[Original animated SVG](animations/release.svg)
 
 ## From synthetic research to production evidence
 
