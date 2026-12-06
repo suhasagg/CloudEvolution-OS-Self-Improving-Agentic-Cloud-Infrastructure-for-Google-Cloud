@@ -193,11 +193,14 @@ Run unit tests, then calibrate the simulator using authorized real workload trac
 | Evidence GraphRAG | Persistent lineage graph, bounded lexical retrieval, provenance context |
 | Google ADK | Native read-only evidence agent |
 | MCP / A2A | Native stdio MCP and limited authenticated A2A message/send |
-| AlphaEvolve | Native REST create/start/get/list/acquire adapter; partial lifecycle |
+| AlphaEvolve | Native REST create/start/get/list/acquire/submit; campaign seeding pending |
 | Pub/Sub / Batch | Bounded message execution and digest-pinned batch worker |
-| Spanner / AlloyDB | Idempotent evidence persistence adapters |
+| Spanner / AlloyDB | Idempotent evidence persistence; Spanner leases and fencing |
 | Dataflow | Streaming report-to-BigQuery pipeline |
 | JAX | Synchronized local accelerator microbenchmark |
-| Governance | HMAC report integrity and review-only staging patch |
+| Governance | HMAC report integrity, Google OIDC and review-only staging patch |
 
 See [advanced architecture and deployment guide](docs/advanced.md) and [remaining verification gates](docs/roadmap.md). These integrations are opt-in and have not been exercised on live cloud resources. No production deployment or unrestricted source modification is supported.
+
+### Durable and authenticated execution
+The Spanner schema includes immutable evidence and fenced job leases. Cloud Run can select durable Spanner evidence via environment configuration. Google-issued OIDC is supported with explicit audience and subject allowlist. AlphaEvolve candidates can be scored using a strict literal configuration parser; no generated source is executed. See [Cloud Run deployment](deploy/cloudrun.md) and [advanced integration guide](docs/advanced.md).

@@ -3,15 +3,17 @@
 - [x] Trace replay and bootstrap confidence intervals.
 - [x] Evidence graph and lexical GraphRAG context, controlled simulator contrasts.
 - [x] ADK read-only agent, MCP stdio server and limited A2A message endpoint.
-- [x] AlphaEvolve REST lifecycle adapter (partial workflow).
+- [x] AlphaEvolve REST lifecycle and literal-only evaluation submission (seeding pending).
 - [x] Pub/Sub job adapter and worker; Cloud Batch submission and result publishing.
 - [x] Spanner and AlloyDB evidence adapters and schema.
 - [x] Dataflow result ingestion pipeline.
 - [x] JAX local accelerator microbenchmark.
 - [x] HMAC evidence integrity and review-only staging patch generation.
 - [ ] Green CI and live Google Cloud integration tests.
-- [ ] Full AlphaEvolve seeding/evaluation submission workflow.
-- [ ] Wire Spanner into distributed worker state, implement leases/cancellation and global quotas.
+- [ ] Native AlphaEvolve seeding and end-to-end campaign verification.
+- [x] Spanner evidence, job leases, fencing and cancellation of completion.
+- [ ] Global quotas, recovery drills and live distributed validation.
 - [ ] Vector retrieval, production-calibrated causal inference, live Agent Runtime deployment.
-- [ ] Cloud Run durable storage, Cloud Deploy/SCC/Cloud Assist native integration, OIDC and disaster recovery.
+- [x] Cloud Run durable evidence and Google-issued OIDC verification.
+- [ ] Cloud Deploy/SCC/Cloud Assist native integration, disaster recovery.
 - [ ] Actual TPU/GPU inference benchmark, production trace calibration, staging canary and rollback drills.

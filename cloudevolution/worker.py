@@ -16,13 +16,28 @@ def handle(data,store):
     report=evolve(Config(),Policy(),seed,g,c)
     return {"id":store.save(report),"report":report}
 
-def subscriber(subscription,store):
+def subscriber(subscription,store,ledger=None):
     from google.cloud import pubsub_v1
-    from google.api_core.exceptions import GoogleAPICallError
     client=pubsub_v1.SubscriberClient()
     def callback(message):
         try:
-            handle(message.data,store)
+            import hashlib
+            if len(message.data)>4096:
+                raise ValueError("oversized message")
+            data=json.loads(message.data)
+            job=hashlib.sha256(canonical(data).encode()).hexdigest()
+            if ledger is not None:
+                state,token=ledger.claim(job)
+                if state in ("done","cancelled"):
+                    message.ack()
+                    return
+                if state=="busy":
+                    message.nack()
+                    return
+            result=handle(message.data,store)
+            if ledger is not None and not ledger.finish(job,token,result["id"]):
+                message.nack()
+                return
         except (ValueError,TypeError):
             # Permanent malformed messages: configure dead-letter policy and alert.
             message.nack()

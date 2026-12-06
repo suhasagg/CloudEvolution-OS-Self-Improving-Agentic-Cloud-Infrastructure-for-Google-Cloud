@@ -1,5 +1,6 @@
 """Minimal A2A JSON-RPC v0.3 read-only message/send server."""
-import os, secrets, uuid
+import os, uuid
+from .auth import authorized
 from fastapi import FastAPI, Request, HTTPException
 from .agents import evidence_search
 app=FastAPI(title="CloudEvolution A2A")
@@ -12,8 +13,7 @@ def card():
              "description":"Retrieve optimization evidence","tags":["cloud","evidence"]}]}
 @app.post("/")
 async def rpc(request: Request):
-    token=os.environ.get("CLOUDEVOLUTION_TOKEN","")
-    if len(token)<32 or not secrets.compare_digest(request.headers.get("authorization","").encode(),("Bearer "+token).encode()):
+    if not authorized(request.headers.get("authorization","")):
         raise HTTPException(401,"Unauthorized")
     raw=await request.body()
     if len(raw)>16384:

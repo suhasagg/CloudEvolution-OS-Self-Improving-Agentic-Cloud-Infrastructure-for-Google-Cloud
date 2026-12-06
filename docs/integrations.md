@@ -6,12 +6,12 @@
 | Cloud Monitoring | Read-only adapter; live untested | Fetch up to 100 time series; operator controls metric and project |
 | BigQuery | Explicit export adapter; live untested | Existing table with experiment_id STRING, evaluator STRING, holdout_passed BOOL, payload STRING |
 | GKE | Example deployment manifest; not applied | Single replica; PVC; authenticated API |
-| AlphaEvolve | External candidate import only | No native API campaign orchestration; export typed config JSON manually |
-| ADK / A2A / MCP | Design targets | Not implemented |
-| Agent Platform / Cloud Assist | Design targets | Not implemented |
-| Cloud Batch / TPU / Ray | Design targets | Not implemented |
-| Spanner / AlloyDB / GraphRAG | Design targets | Not implemented |
-| Pub/Sub / Dataflow / Cloud Run | Design targets | Not implemented |
+| AlphaEvolve | REST create/start/get/list/acquire/submit | Literal CONFIG evaluation; native seeding and live validation pending |
+| ADK / A2A / MCP | Implemented interfaces | Read-only ADK, stdio MCP, limited A2A |
+| Agent Platform / Cloud Assist | Partial | Deployable ADK agent; direct platform deployment and Cloud Assist pending |
+| Cloud Batch / TPU / Ray | Partial | Batch adapter; JAX microbenchmark; Ray pending |
+| Spanner / AlloyDB / GraphRAG | Implemented adapters | Durable evidence, fenced jobs, full-text search and local graph |
+| Pub/Sub / Dataflow / Cloud Run | Implemented adapters and deployment guide | Live unverified |
 | Cloud Deploy / SCC | Design targets | Not implemented |
 
 ## Gemini

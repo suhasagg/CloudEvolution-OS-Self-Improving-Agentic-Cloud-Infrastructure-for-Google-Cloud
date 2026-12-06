@@ -1,18 +1,17 @@
 """Optional API; authenticated, bounded and recommendation-only."""
 import os
-import secrets
+from .auth import authorized
 from fastapi import FastAPI, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
 from .core import Config, Policy, evolve
 from .store import EvidenceStore
 from threading import BoundedSemaphore
 
-app=FastAPI(title="CloudEvolution OS",version="0.1.0")
+app=FastAPI(title="CloudEvolution OS",version="0.2.0")
 slots=BoundedSemaphore(2)
 
 def authorize(authorization: str=Header(default="")):
-    token=os.environ.get("CLOUDEVOLUTION_TOKEN","")
-    if len(token)<32 or not secrets.compare_digest(authorization.encode(),("Bearer "+token).encode()):
+    if not authorized(authorization):
         raise HTTPException(401,"Unauthorized")
 
 class Experiment(BaseModel):
@@ -21,6 +20,9 @@ class Experiment(BaseModel):
     count: int=Field(default=1000,ge=100,le=5000)
 
 def store():
+    if os.getenv("CE_SPANNER_PROJECT"):
+        from .durable import DurableEvidence,database_from_env
+        return DurableEvidence(database_from_env())
     return EvidenceStore(os.getenv("CLOUDEVOLUTION_DB","evidence.db"))
 
 @app.get("/healthz")

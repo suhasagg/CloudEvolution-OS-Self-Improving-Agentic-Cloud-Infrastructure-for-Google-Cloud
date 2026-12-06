@@ -2,3 +2,11 @@ CREATE TABLE Evidence (
   id STRING(64) NOT NULL,
   payload STRING(MAX) NOT NULL
 ) PRIMARY KEY(id);
+
+CREATE TABLE Jobs (
+ id STRING(64) NOT NULL,
+ state STRING(16) NOT NULL,
+ token STRING(32) NOT NULL,
+ expires TIMESTAMP NOT NULL,
+ evidence_id STRING(64)
+) PRIMARY KEY(id);
